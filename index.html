@@ -1,0 +1,452 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>HAAZ Garage - Professional Automotive Service</title>
+    
+    <!-- Font Awesome Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    
+    <style>
+        :root {
+            --bg-color: #0c0101;
+            --card-gradient-top: #a10a12;
+            --card-gradient-bottom: #0e0000;
+            --text-color: #ffffff;
+            --accent-color: #cc1f29;
+            --text-muted: #d0d0d0;
+            --container-width: 420px;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+
+        body {
+            background-color: var(--bg-color);
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            min-height: 100vh;
+            color: var(--text-color);
+            padding: 20px;
+        }
+
+        .website-container {
+            width: 100%;
+            max-width: var(--container-width);
+            background: linear-gradient(180deg, var(--card-gradient-top) 0%, var(--card-gradient-bottom) 50%, var(--card-gradient-bottom) 100%);
+            border-radius: 25px;
+            box-shadow: 0 15px 35px rgba(0,0,0,0.7);
+            overflow: hidden;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            padding: 0 25px 30px 25px;
+            text-align: center;
+            border: 1px solid rgba(255,255,255,0.05);
+        }
+
+        /* --- HEADER LAYOUT --- */
+        .header-banner {
+            width: calc(100% + 50px);
+            margin-left: -25px;
+            margin-right: -25px;
+            height: 130px;
+            position: relative;
+            margin-bottom: 50px;
+        }
+
+        /* Top Left Small Shield Logo */
+        .top-left-logo {
+            position: absolute;
+            top: 15px;
+            left: 20px;
+            width: 55px;
+            height: 60px;
+            background: #000;
+            border: 1px solid #ffffff;
+            border-radius: 6px 6px 30px 30px;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            box-shadow: 0 4px 10px rgba(0,0,0,0.5);
+            z-index: 2;
+        }
+
+        .top-left-logo .brand {
+            font-size: 0.6rem;
+            font-weight: 900;
+            color: #fff;
+            letter-spacing: 0.5px;
+        }
+
+        .top-left-logo .sub {
+            font-size: 0.35rem;
+            color: #d0d0d0;
+            font-weight: bold;
+        }
+
+        /* Top Right UAE Flag Wave */
+        .top-right-flag {
+            position: absolute;
+            top: 0;
+            right: 0;
+            width: 60%;
+            height: 110px;
+            overflow: hidden;
+            border-bottom-left-radius: 80px;
+            z-index: 1;
+        }
+
+        .top-right-flag img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            filter: drop-shadow(-2px 4px 6px rgba(0,0,0,0.4));
+        }
+
+        /* Center Circular Avatar with Logo inside */
+        .center-avatar-container {
+            position: absolute;
+            bottom: -40px;
+            left: 50%;
+            transform: translateX(-50%);
+            z-index: 3;
+        }
+
+        .center-avatar {
+            width: 95px;
+            height: 95px;
+            border-radius: 50%;
+            background-color: #000;
+            border: 3px solid #ffffff;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            box-shadow: 0 6px 15px rgba(0,0,0,0.6);
+            overflow: hidden;
+            padding: 6px;
+        }
+
+        /* Shield shape inside center avatar */
+        .center-shield {
+            width: 100%;
+            height: 100%;
+            background: #111111;
+            border: 2px solid #ffffff;
+            border-radius: 8px 8px 40px 40px;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            color: #ffffff;
+            padding: 4px;
+        }
+
+        .center-shield .brand {
+            font-size: 0.9rem;
+            font-weight: 900;
+            letter-spacing: 1px;
+            line-height: 1;
+        }
+
+        .center-shield .sub {
+            font-size: 0.45rem;
+            letter-spacing: 1.5px;
+            margin-top: 1px;
+            font-weight: 600;
+        }
+
+        .center-shield .insta {
+            font-size: 0.38rem;
+            color: #d0d0d0;
+            margin-top: 2px;
+        }
+
+        .center-shield .phone {
+            font-size: 0.38rem;
+            font-weight: bold;
+            margin-top: 1px;
+        }
+
+        /* --- BUSINESS TEXT --- */
+        .business-title {
+            font-size: 1.3rem;
+            font-weight: 700;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+            margin-bottom: 15px;
+            line-height: 1.3;
+        }
+
+        .business-description {
+            font-size: 0.85rem;
+            color: var(--text-muted);
+            line-height: 1.5;
+            margin-bottom: 30px;
+            font-weight: 300;
+        }
+
+        /* --- CONTACT LIST --- */
+        .contact-list {
+            width: 100%;
+            display: flex;
+            flex-direction: column;
+            gap: 18px;
+            margin-bottom: 25px;
+        }
+
+        .contact-item {
+            display: flex;
+            align-items: center;
+            text-decoration: none;
+            color: var(--text-color);
+            transition: background-color 0.2s ease;
+            border-radius: 10px;
+            padding: 6px 8px;
+            text-align: left;
+        }
+
+        .contact-item:hover {
+            background-color: rgba(255,255,255,0.08);
+        }
+
+        .icon-box {
+            width: 30px;
+            font-size: 1.3rem;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            margin-right: 15px;
+            color: var(--text-color);
+            flex-shrink: 0;
+        }
+
+        .contact-details {
+            display: flex;
+            flex-direction: column;
+        }
+
+        .contact-value {
+            font-size: 1.05rem;
+            font-weight: 600;
+            margin-bottom: 2px;
+        }
+
+        .contact-label {
+            font-size: 0.75rem;
+            color: var(--text-muted);
+            font-weight: 400;
+        }
+
+        .contact-item-insta .contact-value {
+            font-size: 1rem;
+        }
+
+        .contact-item-loc {
+            flex-direction: column;
+            align-items: flex-start;
+            padding: 8px;
+        }
+
+        .loc-header {
+            display: flex;
+            align-items: center;
+            margin-bottom: 6px;
+        }
+
+        .loc-header span {
+            font-weight: 600;
+            font-size: 1rem;
+        }
+
+        .loc-details {
+            display: flex;
+            width: 100%;
+            align-items: flex-start;
+        }
+
+        .loc-link-text {
+            color: var(--text-muted);
+            font-size: 0.8rem;
+            line-height: 1.4;
+            word-break: break-all;
+            font-weight: 300;
+        }
+
+        /* --- ACTION BUTTON --- */
+        .action-button {
+            width: 100%;
+            background-color: var(--accent-color);
+            color: white;
+            border: none;
+            padding: 14px 0;
+            border-radius: 8px;
+            font-size: 1rem;
+            font-weight: 600;
+            cursor: pointer;
+            transition: background-color 0.3s ease;
+            margin-bottom: 25px;
+        }
+
+        .action-button:hover {
+            background-color: #b11a24;
+        }
+
+        /* --- TYPECARD FOOTER BADGE --- */
+        .typecard-badge {
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            background-color: rgba(255, 255, 255, 0.08);
+            border: 1px solid rgba(255, 255, 255, 0.2);
+            color: var(--text-muted);
+            text-decoration: none;
+            padding: 8px 18px;
+            border-radius: 30px;
+            font-size: 0.75rem;
+            transition: all 0.2s ease;
+        }
+
+        .typecard-badge:hover {
+            background-color: rgba(255, 255, 255, 0.15);
+            color: #ffffff;
+            border-color: rgba(255, 255, 255, 0.4);
+        }
+    </style>
+</head>
+<body>
+
+    <div class="website-container">
+        
+        <!-- HEADER WITH FLAG & CENTER LOGO -->
+        <div class="header-banner">
+            <!-- Left Small Shield -->
+            <div class="top-left-logo">
+                <span class="brand">HAAZ</span>
+                <span class="sub">GARAGE</span>
+            </div>
+
+            <!-- Top Right UAE Flag -->
+            <div class="top-right-flag">
+                <img src="https://flagcdn.com/w640/ae.png" alt="UAE Flag">
+            </div>
+
+            <!-- Center Circle with Shield Logo -->
+            <div class="center-avatar-container">
+                <div class="center-avatar">
+                    <div class="center-shield">
+                        <span class="brand">HAAZ</span>
+                        <span class="sub">GARAGE</span>
+                        <span class="insta"><i class="fab fa-instagram"></i> @haz__Garage</span>
+                        <span class="phone">+971 55 603 5210</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Title & Bio -->
+        <h1 class="business-title">HAAZ GARAGE AUTO REPAIRING</h1>
+        <p class="business-description">
+            Dedicated to superior automotive service in our area for years, upholding our reputation for unwavering dedication.
+        </p>
+
+        <!-- Contact Links -->
+        <div class="contact-list">
+            
+            <!-- WhatsApp -->
+            <a href="https://wa.me/971556035210" class="contact-item" target="_blank">
+                <div class="icon-box"><i class="fab fa-whatsapp"></i></div>
+                <div class="contact-details">
+                    <span class="contact-value">+971 55 603 5210</span>
+                    <span class="contact-label">WhatsApp</span>
+                </div>
+            </a>
+
+            <!-- Primary Phone -->
+            <a href="tel:+971543413383" class="contact-item">
+                <div class="icon-box"><i class="fas fa-phone-alt"></i></div>
+                <div class="contact-details">
+                    <span class="contact-value">+971 54 341 3383</span>
+                    <span class="contact-label">Primary Phone</span>
+                </div>
+            </a>
+
+            <!-- Alternate Phone -->
+            <a href="tel:+97142825084" class="contact-item">
+                <div class="icon-box"><i class="fas fa-phone-alt"></i></div>
+                <div class="contact-details">
+                    <span class="contact-value">+971 4 282 5084</span>
+                    <span class="contact-label">Alternate Phone</span>
+                </div>
+            </a>
+
+            <!-- Instagram -->
+            <a href="https://www.instagram.com/haz__garage/" class="contact-item contact-item-insta" target="_blank">
+                <div class="icon-box"><i class="fab fa-instagram"></i></div>
+                <div class="contact-details">
+                    <span class="contact-value">@haz__Garage</span>
+                    <span class="contact-label">Instagram</span>
+                </div>
+            </a>
+
+            <!-- Location -->
+            <a href="https://maps.app.goo.gl/w18UiQA16b72J4xt8" class="contact-item contact-item-loc" target="_blank">
+                <div class="loc-header">
+                    <span>Location:</span>
+                </div>
+                <div class="loc-details">
+                    <div class="icon-box"><i class="fas fa-globe"></i></div>
+                    <div class="contact-details">
+                        <span class="loc-link-text">
+                            https://maps.app.goo.gl/<br>w18UiQA16b72J4xt8<br>HAAZ GARAGE Location
+                        </span>
+                    </div>
+                </div>
+            </a>
+
+        </div>
+
+        <!-- Working Save Contact Button -->
+        <button onclick="downloadVCard()" class="action-button">+ Save contact</button>
+
+        <!-- WORKING TYPECARD FOOTER BADGE -->
+        <a href="https://typecard.com" target="_blank" rel="noopener noreferrer" class="typecard-badge">
+            <i class="fas fa-tag"></i> Create your free Typecard &rarr;
+        </a>
+
+    </div>
+
+    <!-- Contact Generator Script -->
+    <script>
+        function downloadVCard() {
+            const vcardData = 
+`BEGIN:VCARD
+VERSION:3.0
+FN:HAAZ Garage
+ORG:HAAZ Garage
+TEL;TYPE=CELL,VOICE:+971543413383
+TEL;TYPE=WORK,VOICE:+97142825084
+TEL;TYPE=WORK,MSG:+971556035210
+URL;TYPE=Instagram:https://www.instagram.com/haz__garage/
+NOTE:Location: https://maps.app.goo.gl/w18UiQA16b72J4xt8
+END:VCARD`;
+
+            const blob = new Blob([vcardData], { type: 'text/vcard;charset=utf-8;' });
+            const link = document.createElement('a');
+            link.href = URL.createObjectURL(blob);
+            link.setAttribute('download', 'HAAZ_Garage.vcf');
+            document.body.appendChild(link);
+            link.click();
+            document.body.removeChild(link);
+        }
+    </script>
+
+</body>
+</html>
