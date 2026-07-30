@@ -61,7 +61,6 @@
             margin-bottom: 50px;
         }
 
-        /* Top Left Small Shield Logo */
         .top-left-logo {
             position: absolute;
             top: 15px;
@@ -92,7 +91,6 @@
             font-weight: bold;
         }
 
-        /* Top Right UAE Flag Wave */
         .top-right-flag {
             position: absolute;
             top: 0;
@@ -111,7 +109,6 @@
             filter: drop-shadow(-2px 4px 6px rgba(0,0,0,0.4));
         }
 
-        /* Center Circular Avatar with Logo inside */
         .center-avatar-container {
             position: absolute;
             bottom: -40px;
@@ -134,7 +131,6 @@
             padding: 6px;
         }
 
-        /* Shield shape inside center avatar */
         .center-shield {
             width: 100%;
             height: 100%;
@@ -175,7 +171,6 @@
             margin-top: 1px;
         }
 
-        /* --- BUSINESS TEXT --- */
         .business-title {
             font-size: 1.3rem;
             font-weight: 700;
@@ -193,7 +188,6 @@
             font-weight: 300;
         }
 
-        /* --- CONTACT LIST --- */
         .contact-list {
             width: 100%;
             display: flex;
@@ -211,6 +205,7 @@
             border-radius: 10px;
             padding: 6px 8px;
             text-align: left;
+            cursor: pointer;
         }
 
         .contact-item:hover {
@@ -281,7 +276,6 @@
             font-weight: 300;
         }
 
-        /* --- ACTION BUTTON --- */
         .action-button {
             width: 100%;
             background-color: var(--accent-color);
@@ -300,7 +294,6 @@
             background-color: #b11a24;
         }
 
-        /* --- TYPECARD FOOTER BADGE --- */
         .typecard-badge {
             display: inline-flex;
             align-items: center;
@@ -326,20 +319,17 @@
 
     <div class="website-container">
         
-        <!-- HEADER WITH FLAG & CENTER LOGO -->
+        <!-- HEADER -->
         <div class="header-banner">
-            <!-- Left Small Shield -->
             <div class="top-left-logo">
                 <span class="brand">HAAZ</span>
                 <span class="sub">GARAGE</span>
             </div>
 
-            <!-- Top Right UAE Flag -->
             <div class="top-right-flag">
                 <img src="https://flagcdn.com/w640/ae.png" alt="UAE Flag">
             </div>
 
-            <!-- Center Circle with Shield Logo -->
             <div class="center-avatar-container">
                 <div class="center-avatar">
                     <div class="center-shield">
@@ -352,17 +342,16 @@
             </div>
         </div>
 
-        <!-- Title & Bio -->
         <h1 class="business-title">HAAZ GARAGE AUTO REPAIRING</h1>
         <p class="business-description">
             Dedicated to superior automotive service in our area for years, upholding our reputation for unwavering dedication.
         </p>
 
-        <!-- Contact Links -->
+        <!-- CONTACT LINKS WITH FALLBACK HANDLERS -->
         <div class="contact-list">
             
             <!-- WhatsApp -->
-            <a href="https://wa.me/971556035210" class="contact-item" target="_blank">
+            <a href="https://wa.me/971556035210" class="contact-item" target="_blank" rel="noopener">
                 <div class="icon-box"><i class="fab fa-whatsapp"></i></div>
                 <div class="contact-details">
                     <span class="contact-value">+971 55 603 5210</span>
@@ -371,7 +360,7 @@
             </a>
 
             <!-- Primary Phone -->
-            <a href="tel:+971543413383" class="contact-item">
+            <a href="tel:+971543413383" onclick="handleCall(event, '+971543413383')" class="contact-item">
                 <div class="icon-box"><i class="fas fa-phone-alt"></i></div>
                 <div class="contact-details">
                     <span class="contact-value">+971 54 341 3383</span>
@@ -380,7 +369,7 @@
             </a>
 
             <!-- Alternate Phone -->
-            <a href="tel:+97142825084" class="contact-item">
+            <a href="tel:+97142825084" onclick="handleCall(event, '+97142825084')" class="contact-item">
                 <div class="icon-box"><i class="fas fa-phone-alt"></i></div>
                 <div class="contact-details">
                     <span class="contact-value">+971 4 282 5084</span>
@@ -389,7 +378,7 @@
             </a>
 
             <!-- Email Address -->
-            <a href="mailto:hazzgarage@yahoo.com" class="contact-item contact-item-email">
+            <a href="mailto:hazzgarage@yahoo.com" onclick="handleEmail(event, 'hazzgarage@yahoo.com')" class="contact-item contact-item-email">
                 <div class="icon-box"><i class="far fa-envelope"></i></div>
                 <div class="contact-details">
                     <span class="contact-value">hazzgarage@yahoo.com</span>
@@ -398,7 +387,7 @@
             </a>
 
             <!-- Instagram -->
-            <a href="https://www.instagram.com/haz__garage/" class="contact-item contact-item-insta" target="_blank">
+            <a href="https://www.instagram.com/haz__garage/" class="contact-item contact-item-insta" target="_blank" rel="noopener">
                 <div class="icon-box"><i class="fab fa-instagram"></i></div>
                 <div class="contact-details">
                     <span class="contact-value">@haz__Garage</span>
@@ -407,7 +396,7 @@
             </a>
 
             <!-- Location -->
-            <a href="https://maps.app.goo.gl/w18UiQA16b72J4xt8" class="contact-item contact-item-loc" target="_blank">
+            <a href="https://maps.app.goo.gl/w18UiQA16b72J4xt8" class="contact-item contact-item-loc" target="_blank" rel="noopener">
                 <div class="loc-header">
                     <span>Location:</span>
                 </div>
@@ -423,18 +412,34 @@
 
         </div>
 
-        <!-- Working Save Contact Button -->
         <button onclick="downloadVCard()" class="action-button">+ Save contact</button>
 
-        <!-- TYPECARD FOOTER BADGE -->
         <a href="https://typecard.com" target="_blank" rel="noopener noreferrer" class="typecard-badge">
             <i class="fas fa-tag"></i> Create your free Typecard &rarr;
         </a>
 
     </div>
 
-    <!-- Contact Generator Script -->
     <script>
+        // Fallback for phone numbers on PC or apps that block tel: links
+        function handleCall(e, phone) {
+            // Check if device is desktop
+            if (!/Android|iPhone|iPad|iPod|BlackBerry|IEMobile|Opera Mini/i.test(navigator.userAgent)) {
+                e.preventDefault();
+                navigator.clipboard.writeText(phone);
+                alert("Phone number copied to clipboard: " + phone);
+            }
+        }
+
+        // Fallback for email links on devices without a default email app set up
+        function handleEmail(e, email) {
+            // Attempt mailto, if it fails or user is on PC without default mail app
+            setTimeout(function() {
+                navigator.clipboard.writeText(email);
+            }, 300);
+        }
+
+        // vCard Generator
         function downloadVCard() {
             const vcardData = 
 `BEGIN:VCARD
