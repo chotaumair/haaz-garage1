@@ -347,7 +347,7 @@
             Dedicated to superior automotive service in our area for years, upholding our reputation for unwavering dedication.
         </p>
 
-        <!-- CONTACT LINKS WITH FALLBACK HANDLERS -->
+        <!-- CONTACT LINKS -->
         <div class="contact-list">
             
             <!-- WhatsApp -->
@@ -395,8 +395,8 @@
                 </div>
             </a>
 
-            <!-- Location -->
-            <a href="https://maps.app.goo.gl/w18UiQA16b72J4xt8" class="contact-item contact-item-loc" target="_blank" rel="noopener">
+            <!-- UPDATED LOCATION LINK -->
+            <a href="https://maps.app.goo.gl/DpoYpaADX99krX9s7" class="contact-item contact-item-loc" target="_blank" rel="noopener">
                 <div class="loc-header">
                     <span>Location:</span>
                 </div>
@@ -404,7 +404,7 @@
                     <div class="icon-box"><i class="fas fa-globe"></i></div>
                     <div class="contact-details">
                         <span class="loc-link-text">
-                            https://maps.app.goo.gl/<br>w18UiQA16b72J4xt8<br>HAAZ GARAGE Location
+                            https://maps.app.goo.gl/<br>DpoYpaADX99krX9s7<br>HAAZ GARAGE Location
                         </span>
                     </div>
                 </div>
@@ -421,9 +421,7 @@
     </div>
 
     <script>
-        // Fallback for phone numbers on PC or apps that block tel: links
         function handleCall(e, phone) {
-            // Check if device is desktop
             if (!/Android|iPhone|iPad|iPod|BlackBerry|IEMobile|Opera Mini/i.test(navigator.userAgent)) {
                 e.preventDefault();
                 navigator.clipboard.writeText(phone);
@@ -431,15 +429,12 @@
             }
         }
 
-        // Fallback for email links on devices without a default email app set up
         function handleEmail(e, email) {
-            // Attempt mailto, if it fails or user is on PC without default mail app
             setTimeout(function() {
                 navigator.clipboard.writeText(email);
             }, 300);
         }
 
-        // vCard Generator
         function downloadVCard() {
             const vcardData = 
 `BEGIN:VCARD
@@ -451,7 +446,7 @@ TEL;TYPE=CELL,VOICE:+971543413383
 TEL;TYPE=WORK,VOICE:+97142825084
 TEL;TYPE=WORK,MSG:+971556035210
 URL;TYPE=Instagram:https://www.instagram.com/haz__garage/
-NOTE:Location: https://maps.app.goo.gl/w18UiQA16b72J4xt8
+NOTE:Location: https://maps.app.goo.gl/DpoYpaADX99krX9s7
 END:VCARD`;
 
             const blob = new Blob([vcardData], { type: 'text/vcard;charset=utf-8;' });
